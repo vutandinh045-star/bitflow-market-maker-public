@@ -1,0 +1,51 @@
+Bitflow PR #104: independent Linux verification, 2026-12-04 UTC
+Source revision: ef973b6859adc5a6c3ef7294310b8a8ec551a423
+Source: https://github.com/BitflowFinance/bitflow-market-maker-public/pull/104
+
+Environment: x86_64 QEMU virtual machine using the official Node 20 Bookworm slim
+userspace. Git archive of the published revision. Public lockfile dependency cache
+prefetched on the host. Guest networking limited to loopback. Blank signer and
+EXECUTION_MODE=dry_run. CI=true and VITEST_MAX_WORKERS=1. Default test timeouts.
+
+Commands, in order, stopping on the first error:
+  npm ci --offline --no-audit --no-fund
+  npm test
+  npm run typecheck
+  npm run build
+
+Selected terminal output (application and fixture logs omitted):
+BITFLOW-CHECK START ef973b6859adc5a6c3ef7294310b8a8ec551a423
+Linux 6.18.60-0-virt x86_64
+v20.20.2
+10.8.2
+added 124 packages in 22s
+> bitflow-market-maker-public@0.1.0 test
+> vitest run
+RUN  v4.1.12 /project
+✓ test/console.test.ts (53 tests) 16671ms
+✓ test/bff.test.ts (24 tests) 693ms
+✓ test/curve.test.ts (21 tests) 315ms
+✓ test/insights.test.ts (13 tests) 715ms
+✓ test/pools.test.ts (7 tests) 2677ms
+✓ test/metrics.test.ts (11 tests) 254ms
+✓ test/txDeadline.test.ts (6 tests) 568ms
+✓ test/liquidity.test.ts (16 tests) 209ms
+✓ test/curveShape.test.ts (21 tests) 246ms
+✓ test/fetchErrors.test.ts (9 tests) 205ms
+✓ test/coingeckoFeed.test.ts (8 tests) 171ms
+✓ test/binShares.test.ts (5 tests) 158ms
+✓ test/mm.test.ts (16 tests) 187ms
+✓ test/swap.test.ts (5 tests) 108ms
+✓ test/tokenMeta.test.ts (4 tests) 111ms
+✓ test/fee.test.ts (6 tests) 100ms
+✓ test/analyzeDefensiveHold.test.ts (1 test) 4597ms
+✓ test/pid.test.ts (3 tests) 125ms
+✓ test/bitflow.test.ts (5 tests) 96ms
+Test Files  19 passed (19)
+Tests  234 passed (234)
+Duration  126.53s (transform 11.95s, setup 0ms, import 50.79s, tests 28.21s, environment 47ms)
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+BITFLOW-CHECK EXIT=0
